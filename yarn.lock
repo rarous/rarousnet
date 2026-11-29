@@ -214,9 +214,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@cloudflare/workers-utils@npm:0.58.0":
-  version: 0.58.0
-  resolution: "@cloudflare/workers-utils@npm:0.58.0"
+"@cloudflare/workers-utils@npm:0.59.0":
+  version: 0.59.0
+  resolution: "@cloudflare/workers-utils@npm:0.59.0"
   dependencies:
     "@cspotcode/source-map-support": "npm:0.8.1"
     chalk: "npm:5.3.0"
@@ -227,7 +227,7 @@ __metadata:
   peerDependenciesMeta:
     vitest:
       optional: true
-  checksum: 10/20b307b1741667410d30489a913bb58894825da0dc9a1f8c545b5714e681bb7da8a18ae196d3575d84901da5c7929e985f771055889c2c59227aac339c01140e
+  checksum: 10/486daaec4ab4769ef1b2234815f85f7dc96f297be7a8e6d66b5b6868ce5821107171c66585eb73d0d67d274cea60278788865525599cf1e89dc12aca46eb5780
   languageName: node
   linkType: hard
 
@@ -2889,7 +2889,7 @@ __metadata:
   dependencies:
     "@cloudflare/workers-types": "npm:5.20261123.1"
     linkedom: "npm:0.18.15"
-    wrangler: "npm:4.169.0"
+    wrangler: "npm:4.169.1"
   languageName: unknown
   linkType: soft
 
@@ -2937,7 +2937,7 @@ __metadata:
   dependencies:
     "@cloudflare/workers-types": "npm:5.20261123.1"
     linkedom: "npm:0.18.15"
-    wrangler: "npm:4.169.0"
+    wrangler: "npm:4.169.1"
   languageName: unknown
   linkType: soft
 
@@ -2953,7 +2953,7 @@ __metadata:
     pagefind: "npm:1.6.0"
     postcss-jit-props: "npm:1.0.16"
     vitest: "npm:4.1.12"
-    wrangler: "npm:4.169.0"
+    wrangler: "npm:4.169.1"
   languageName: unknown
   linkType: soft
 
@@ -9318,9 +9318,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"miniflare@npm:5.20261127.0-beta":
-  version: 5.20261127.0-beta
-  resolution: "miniflare@npm:5.20261127.0-beta"
+"miniflare@npm:5.20261127.1-beta":
+  version: 5.20261127.1-beta
+  resolution: "miniflare@npm:5.20261127.1-beta"
   dependencies:
     "@cspotcode/source-map-support": "npm:0.8.1"
     sharp: "npm:0.35.5"
@@ -9333,7 +9333,7 @@ __metadata:
   peerDependenciesMeta:
     kerberos:
       optional: true
-  checksum: 10/03cb9247ad383b286370b19f0805b07895e4b93d6a9337b984be35c11bc038f8c9c1a27cc1cdace8c996ef80fea58a5d910b7d9542f42138892fb37366579023
+  checksum: 10/9ca5e5e06e4beee98d3e767963f47ea4bac3bc50ce10bb95d561249bf3c55a2baf353c6ef0e9ed153fcb17eb701ae98ee067f820aa173cf04b7dbf6dad19d5e9
   languageName: node
   linkType: hard
 
@@ -11137,7 +11137,7 @@ __metadata:
     npm-run-all2: "npm:9.1.0"
     tap-xunit: "npm:2.4.1"
     vitest: "npm:4.1.12"
-    wrangler: "npm:4.169.0"
+    wrangler: "npm:4.169.1"
   languageName: unknown
   linkType: soft
 
@@ -13813,20 +13813,20 @@ __metadata:
   languageName: node
   linkType: hard
 
-"wrangler@npm:4.169.0":
-  version: 4.169.0
-  resolution: "wrangler@npm:4.169.0"
+"wrangler@npm:4.169.1":
+  version: 4.169.1
+  resolution: "wrangler@npm:4.169.1"
   dependencies:
     "@cloudflare/kv-asset-handler": "npm:0.5.1"
     "@cloudflare/unenv-preset": "npm:2.16.2"
-    "@cloudflare/workers-utils": "npm:0.58.0"
+    "@cloudflare/workers-utils": "npm:0.59.0"
     "@cspotcode/source-map-support": "npm:0.8.1"
     "@types/yargs": "npm:17.0.24"
     cloudflare: "npm:5.2.0"
     devtools-protocol: "npm:0.0.1182435"
     esbuild: "npm:0.28.2"
     fsevents: "npm:2.3.3"
-    miniflare: "npm:5.20261127.0-beta"
+    miniflare: "npm:5.20261127.1-beta"
     path-to-regexp: "npm:6.3.0"
     undici: "npm:7.30.2"
     unenv: "npm:2.0.0-rc.24"
@@ -13843,7 +13843,7 @@ __metadata:
     cf-wrangler: bin/cf-wrangler.js
     wrangler: bin/wrangler.js
     wrangler2: bin/wrangler.js
-  checksum: 10/c97fb99e6252aeefeb1338bcf7ea7f56128ff8b3ac78bc092a8a2391f0ad66035658cb2d1e5b5ffb18c80747b8435fa1612a4d1a151ab3d8aec50365d88ae62b
+  checksum: 10/ce143c5c6f39c4fc4cd9e200034ae8b357f095c4b5807fe47504703e7e9cada16b9e9d47feacda5e22de374383000362684ba5e59a55939d54a50befded4e0e7
   languageName: node
   linkType: hard
 
