@@ -75,3 +75,9 @@ Disallow: /
 
 User-agent: cohere-ai
 Disallow: /
+
+User-agent: AIWebIndex/2.0
+Disallow: /
+
+User-agent: TLM-Audit-Scanner/2.0
+Disallow: /
