@@ -4,7 +4,7 @@
 version: 2.1
 orbs:
   browser-tools: circleci/browser-tools@2.4.3
-  node: circleci/node@7.2.1
+  node: circleci/node@7.3.0
   pulumi: pulumi/pulumi@2.1.0
   slack: circleci/slack@6.1.3
 
