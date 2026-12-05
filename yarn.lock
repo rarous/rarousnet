@@ -2736,7 +2736,7 @@ __metadata:
     "@rarousnet/website": "workspace:*"
     cookie: "npm:2.0.2"
     feed: "npm:6.0.0"
-    jose: "npm:6.2.18"
+    jose: "npm:6.3.0"
     linkedom: "npm:0.18.15"
     qreator: "npm:10.0.2"
   languageName: unknown
@@ -7792,10 +7792,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"jose@npm:6.2.18":
-  version: 6.2.18
-  resolution: "jose@npm:6.2.18"
-  checksum: 10/6a3962e4d09599dc359129bf2b29eefcd0436e1a8b1002f53b9e672e7f21df546736d4a5ac53e3cfbfcea9f4126354247d5efcb860e267fda82924e8bd19a8b6
+"jose@npm:6.3.0":
+  version: 6.3.0
+  resolution: "jose@npm:6.3.0"
+  checksum: 10/b687dcc068dc38016948f4d987667bd7d593489b67b795948a7e2b24e5a4e4770cd6cd02c26297d2ac66fb6c246c69bc0bc2b9a3577161b40b6ace4a39c653ed
   languageName: node
   linkType: hard
 
