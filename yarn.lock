@@ -207,17 +207,17 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@cloudflare/workers-types@npm:5.20261123.1":
-  version: 5.20261123.1
-  resolution: "@cloudflare/workers-types@npm:5.20261123.1"
-  checksum: 10/49a36102bb784bb6e35bd9ea15dbb2027c119d1958e605ec1f7573584fd004e096c6c2affe15f51cd3275cfb2f7404ec08ca3c6229136aa717582abc77400e49
-  languageName: node
-  linkType: hard
-
 "@cloudflare/workers-types@npm:5.20261216.1":
   version: 5.20261216.1
   resolution: "@cloudflare/workers-types@npm:5.20261216.1"
   checksum: 10/eeb2ff7122782d8fc70c92f9dc11f13fdcc4bed9b9da085ade8e645d3f39e114d44110d8e348daf11709c8c4cf3679027aff2688d2cd61752cfd726631f1e54e
+  languageName: node
+  linkType: hard
+
+"@cloudflare/workers-types@npm:5.20261217.1":
+  version: 5.20261217.1
+  resolution: "@cloudflare/workers-types@npm:5.20261217.1"
+  checksum: 10/e6ddf82b48483076ab727c3148e2b691264e0d226d6af62c4f9d5490a28bef65c6a721321774aa7cef68842b72b7cf05eb499ad1557fa72fdf9022974d683d1c
   languageName: node
   linkType: hard
 
@@ -2726,7 +2726,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@rarousnet/discogs-schedule-worker@workspace:workers/discogs-schedule-worker"
   dependencies:
-    "@cloudflare/workers-types": "npm:5.20261123.1"
+    "@cloudflare/workers-types": "npm:5.20261217.1"
     linkedom: "npm:0.18.15"
     wrangler: "npm:4.176.0"
   languageName: unknown
@@ -2737,7 +2737,7 @@ __metadata:
   resolution: "@rarousnet/functions@workspace:www.rarous.net/functions"
   dependencies:
     "@cloudflare/pages-plugin-turnstile": "npm:1.0.2"
-    "@cloudflare/workers-types": "npm:5.20261123.1"
+    "@cloudflare/workers-types": "npm:5.20261217.1"
     "@gryphoon/texy": "npm:4.0.2"
     "@hckr_/cloudflare-pages-plugin-rollbar": "npm:1.1.4"
     "@rarousnet/website": "workspace:*"
@@ -2774,7 +2774,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@rarousnet/w3b-schedule-worker@workspace:workers/w3b-schedule-worker"
   dependencies:
-    "@cloudflare/workers-types": "npm:5.20261123.1"
+    "@cloudflare/workers-types": "npm:5.20261217.1"
     linkedom: "npm:0.18.15"
     wrangler: "npm:4.176.0"
   languageName: unknown
