@@ -8193,9 +8193,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"lighthouse@npm:13.9.0":
-  version: 13.9.0
-  resolution: "lighthouse@npm:13.9.0"
+"lighthouse@npm:13.9.1":
+  version: 13.9.1
+  resolution: "lighthouse@npm:13.9.1"
   dependencies:
     "@paulirish/trace_engine": "npm:0.0.72"
     axe-core: "npm:4.14.1"
@@ -8220,7 +8220,7 @@ __metadata:
     chrome-debug: core/scripts/manual-chrome-launcher.js
     lighthouse: cli/index.js
     smokehouse: cli/test/smokehouse/frontends/smokehouse-bin.js
-  checksum: 10/4bf5dd528dae9be77dc96bf388b33d6b184457423292f88caddde051099b58598fbee40062a138f3faccc28b6ed83511439be119aa2ce99b74ab4c3d24d25780
+  checksum: 10/9f826be45cb7289dfb01285fc6ecfd6745eeb9523120749271459e8c2f95d06cc6a6ffe6bbca7362f7428a9717a692f441d8167b7a36808f01ef265045c62942
   languageName: node
   linkType: hard
 
@@ -10671,7 +10671,7 @@ __metadata:
     "@vitest/ui": "npm:4.1.12"
     ava: "npm:8.6.0"
     broken-link-checker-local: "npm:0.2.1"
-    lighthouse: "npm:13.9.0"
+    lighthouse: "npm:13.9.1"
     local-web-server: "npm:5.4.2"
     npm-run-all2: "npm:9.1.0"
     tap-xunit: "npm:2.4.1"
