@@ -4039,9 +4039,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"ava@npm:8.6.0":
-  version: 8.6.0
-  resolution: "ava@npm:8.6.0"
+"ava@npm:8.6.1":
+  version: 8.6.1
+  resolution: "ava@npm:8.6.1"
   dependencies:
     "@vercel/nft": "npm:^1.11.0"
     acorn: "npm:^8.19.0"
@@ -4090,7 +4090,7 @@ __metadata:
       optional: true
   bin:
     ava: ./entrypoints/cli.js
-  checksum: 10/a1a74073d3246ab099fccd6243df2809a41b47c6ff1c7e64c9bf3b8fe0fcd81e3852214f573ea1a8b467d785effae5f249c554735939fb305f4a0c0d93826194
+  checksum: 10/525f3f75c924397a4f22a9965aa6579ab258a31aa81706e18a89eb04f290365220e965faffaa17606236301ab281f274f93dd499bee37209593d49ae4d54fe53
   languageName: node
   linkType: hard
 
@@ -10669,7 +10669,7 @@ __metadata:
   dependencies:
     "@biomejs/biome": "npm:2.6.12"
     "@vitest/ui": "npm:4.1.12"
-    ava: "npm:8.6.0"
+    ava: "npm:8.6.1"
     broken-link-checker-local: "npm:0.2.1"
     lighthouse: "npm:13.9.1"
     local-web-server: "npm:5.4.2"
