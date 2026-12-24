@@ -152,10 +152,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@cloudflare/pages-plugin-turnstile@npm:1.0.2":
-  version: 1.0.2
-  resolution: "@cloudflare/pages-plugin-turnstile@npm:1.0.2"
-  checksum: 10/f2576e7228579ecb0258366ac1e4235722c72dc05380c0362d55931df34d4640f22e36abbd1f49d28e3c93a96d3256842f4b682317416474047c70a399189075
+"@cloudflare/pages-plugin-turnstile@npm:1.0.3":
+  version: 1.0.3
+  resolution: "@cloudflare/pages-plugin-turnstile@npm:1.0.3"
+  checksum: 10/5f053a4b7508d8256f1ba18ab3f0e2177eeeb2bc43c7da6316f0833c76e2d11e77b01df1137806cc3c918b52d39c5de480175c18d41b9f08e30a6f9ae6bdaf0e
   languageName: node
   linkType: hard
 
@@ -2736,7 +2736,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@rarousnet/functions@workspace:www.rarous.net/functions"
   dependencies:
-    "@cloudflare/pages-plugin-turnstile": "npm:1.0.2"
+    "@cloudflare/pages-plugin-turnstile": "npm:1.0.3"
     "@cloudflare/workers-types": "npm:5.20261123.1"
     "@gryphoon/texy": "npm:4.0.2"
     "@hckr_/cloudflare-pages-plugin-rollbar": "npm:1.1.4"
