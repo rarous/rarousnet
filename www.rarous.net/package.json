@@ -5,7 +5,7 @@
     "./*": "./src/esm/*"
   },
   "dependencies": {
-    "@thi.ng/transducers": "9.7.0"
+    "@thi.ng/transducers": "9.7.3"
   },
   "devDependencies": {
     "@hckr_/blendid": "9.9.3",
