@@ -29,6 +29,18 @@ async function* getEntries(url) {
   }
 }
 
+const TENANT_SHARE_URL = "https://gryphoon.work/api/v1/w3blogy.cz/articles/share";
+
+async function shareEntry(entry) {
+  const { link, ...rest } = entry;
+  const resp = await fetch(TENANT_SHARE_URL, {
+    method: "PUT",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ entry: { ...rest, url: link }, stats: { clicks: 0, likes: 0 } }),
+  });
+  if (!resp.ok) throw new Error(`tenant share failed ${resp.status} for ${link}`);
+}
+
 // TODO: move into KV
 const authorsIgnoreList = new Set(["solidpixels., https://www.solidpixels.com"]);
 const authorsMap = new Map([["noreply@example.com (Irena Zatloukalová)", "Irena Zatloukalová"]]);
@@ -131,8 +143,16 @@ async function updateArticlesFeed(env) {
   for await (const entry of getEntries(env.FEED_URL)) {
     if (data.has(entry.link)) continue;
     const extractedData = await extractMetadata(entry, env);
+    const merged = mergeData(entry, extractedData);
+    try {
+      // tenant first: an entry lands in KV only once shared, a failed share retries on the next run
+      await shareEntry(merged);
+    } catch (error) {
+      console.error("tenant share failed, retrying next run", entry.link, error);
+      continue;
+    }
     data.set(entry.link, {
-      entry: mergeData(entry, extractedData),
+      entry: merged,
       stats: { clicks: 0, likes: 0 },
     });
   }
