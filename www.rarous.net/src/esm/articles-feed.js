@@ -19,6 +19,10 @@ export function defArticlesFeed({ HTMLElement, customElements }) {
       return this.getAttribute("endpoint");
     }
 
+    get beaconEndpoint() {
+      return this.getAttribute("beacon") ?? `${this.endpoint}beacon`;
+    }
+
     get lang() {
       return this.getAttribute("lang") ?? this.ownerDocument.documentElement.lang ?? "cs";
     }
@@ -57,7 +61,7 @@ export function defArticlesFeed({ HTMLElement, customElements }) {
 
     sendClickBeacon({ href }) {
       const params = new URLSearchParams({ url: href, event: "clicks" });
-      navigator.sendBeacon(this.endpoint + "beacon", params);
+      navigator.sendBeacon(this.beaconEndpoint, params);
     }
 
     get pageIndex() {
