@@ -1,11 +1,11 @@
-import { defArticlesFeed } from "@rarousnet/website/articles-feed.js";
-import { defFeedPagination } from "@rarousnet/website/feed-pagination.js";
+import { defFeed } from "@gryphoon/components/feed.js";
+import { defPagination } from "@gryphoon/components/pagination.js";
 import { parseHTML } from "linkedom/worker";
 
 /**
  * @param {EventContext<Env>} context
  */
-export async function onRequestGet({ request, env, next }) {
+export async function onRequestGet({ request, next }) {
   const resp = await next();
   const { searchParams } = new URL(request.url);
   const contentType = resp.headers.get("content-type");
@@ -14,26 +14,28 @@ export async function onRequestGet({ request, env, next }) {
     const { document, window } = parseHTML(html);
     document.location = new URL(request.url);
 
-    const ArticlesFeed = defArticlesFeed(window);
+    const params = new URLSearchParams({ page: searchParams.get("page") ?? "0", pageSize: "24" });
+    const tag = searchParams.get("tag");
+    if (tag) params.set("tag", tag);
+    const api = await fetch(`https://gryphoon.work/api/v1/w3blogy.cz/articles/?${params}`, {
+      headers: { accept: "application/json" },
+    });
+    const { entries, pagination } = await api.json();
+
+    const ArticlesFeed = defFeed(window);
     ArticlesFeed.register();
     const feed = document.querySelector(ArticlesFeed.tagName);
     if (feed) {
-      if (searchParams.has("page")) {
-        feed.dataset.pageIndex = searchParams.get("page");
-      }
-      if (searchParams.has("tag")) {
-        feed.dataset.tag = searchParams.get("tag");
-      }
-      const data = await env.w3b.get("/latest", "json");
-      feed.data = Object.values(data).sort((a, b) => -1 * a.entry.published.localeCompare(b.entry.published));
+      feed.data = entries;
+      feed.itemsCount = pagination.totalItems;
     }
 
-    const FeedPagination = defFeedPagination(window);
+    const FeedPagination = defPagination(window);
     FeedPagination.register();
-    const pagination = document.querySelector(FeedPagination.tagName);
-    if (pagination) {
-      pagination.dataset.currentPage = searchParams.get("page") ?? 0;
-      pagination.dataset.itemsCount = feed.itemsCount;
+    const paginationElement = document.querySelector(FeedPagination.tagName);
+    if (paginationElement) {
+      paginationElement.dataset.currentPage = searchParams.get("page") ?? 0;
+      paginationElement.dataset.itemsCount = feed?.itemsCount ?? 0;
     }
 
     document.querySelector("link[rel=canonical]").href = request.url;

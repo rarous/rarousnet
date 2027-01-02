@@ -20,7 +20,7 @@
 
 {% block head_stylesheets %}
   <style>
-    articles-feed {
+    gryphoon-feed {
       display: grid;
       row-gap: 2em;
       margin-block: 2em;
@@ -57,17 +57,17 @@
       color: var(--text-color);
     }
 
-    nav:has(feed-pagination) {
+    nav:has(gryphoon-pagination) {
       border-block: var(--border-width) solid oklch(0.45 0 89.876);
       border-block-end-width: calc(2 * var(--border-width));
       margin-block-end: 2lh;
     }
 
-    nav:has(feed-pagination) p {
+    nav:has(gryphoon-pagination) p {
       margin-block: 0.25lh;
     }
 
-    feed-pagination {
+    gryphoon-pagination {
       display: inline-flex;
       gap: 0.5ch;
       align-items: center;
@@ -75,7 +75,7 @@
       --icon-color: var(--text-color);
     }
 
-    feed-pagination a:has(svg) {
+    gryphoon-pagination a:has(svg) {
       text-decoration: none;
       display: inline flex;
       place-items: center;
@@ -83,7 +83,7 @@
       height: calc(var(--icon-size) + 8px);
     }
 
-    feed-pagination a:has(svg):hover {
+    gryphoon-pagination a:has(svg):hover {
       --icon-color: var(--text-color-on-primary);
       border-radius: 4px;
     }
@@ -108,8 +108,7 @@
     <p>Ručně vybíráno Alešem Roubíčkem</p>
   </hgroup>
 
-  <articles-feed endpoint="https://www.rarous.net/api/v1/w3b/"
-                 beacon="https://gryphoon.work/api/v1/w3blogy.cz/articles/beacon" data-page-size="24">
+  <gryphoon-feed tenant="w3blogy.cz" data-page-size="24">
     <template>
       <article itemscope itemtype="https://schema.org/BlogPosting" class="h-entry">
         <h2 itemprop="headline" class="p-name" lang="en"><a itemprop="url" class="u-url" href=""></a></h2>
@@ -127,23 +126,20 @@
         </nav>
       </article>
     </template>
-  </articles-feed>
+  </gryphoon-feed>
 
   <nav aria-label="Stránkování">
     <p>
-      <feed-pagination data-page-size="24">
+      <gryphoon-pagination data-page-size="24">
         <a href="?page=0" class="first" aria-label="přejít na první stránku">
           {{ sprite("skip-back", "První", "0 0 24 24", "feather feather-skip-back") }}️</a>
         <a href="?page=0" class="prev" aria-label="přejít na předchozí stránku">
           {{ sprite("chevron-left", "Předchozí", "0 0 24 24", "feather feather-chevron-left") }}</a>
-        <span>
-          Stránka <data class="current"></data> z <data class="total"></data>
-        </span>
         <a href="?page=1" class="next" aria-label="přejít na následující stránku">
           {{ sprite("chevron-right", "Další", "0 0 24 24", "feather feather-chevron-right") }}</a>
         <a href="?page=8" class="last" aria-label="přejít na poslední stránku">
           {{ sprite("skip-forward", "Poslední", "0 0 24 24", "feather feather-skip-forward") }}</a>
-      </feed-pagination>
+      </gryphoon-pagination>
     </p>
   </nav>
 
@@ -156,5 +152,27 @@
 {% endblock %}
 
 {% block scripts %}
-  <script type="module" src="{{ "w3b.js" | assetUrl("esm") }}"></script>
+  <script type="module">
+    import "https://gryphoon.work/assets/esm/feed.js";
+    import "https://gryphoon.work/assets/esm/pagination.js";
+
+    const feed = document.querySelector("gryphoon-feed");
+    const pagination = document.querySelector("gryphoon-pagination");
+
+    const { searchParams } = new URL(location.href);
+    if (searchParams.has("page")) {
+      feed.dataset.pageIndex = searchParams.get("page");
+      pagination.dataset.currentPage = searchParams.get("page");
+    } else {
+      pagination.dataset.currentPage = 0;
+    }
+    if (searchParams.has("tag")) {
+      feed.dataset.tag = searchParams.get("tag");
+    }
+
+    await feed.loadDataFromApi();
+    if (!pagination.dataset.itemsCount) {
+      pagination.dataset.itemsCount = feed.itemsCount;
+    }
+  </script>
 {% endblock %}
