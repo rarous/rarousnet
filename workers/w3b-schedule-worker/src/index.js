@@ -63,6 +63,14 @@ function getByType({ jsonld, microdata }, types) {
   return null;
 }
 
+// JSON-LD authors arrive as a string, a {name} object, or an array of either
+// — without normalizing, an object leaks through and renders as [object Object]
+function authorName(value) {
+  if (Array.isArray(value)) return value.map(authorName).filter(Boolean).join(", ");
+  if (value !== null && typeof value === "object") return value.name ?? null;
+  return value || null;
+}
+
 function processExtractedData(data) {
   const { lang, metatags, title: docTitle, url } = data;
   const article = getByType(data, [
@@ -84,8 +92,7 @@ function processExtractedData(data) {
     image = new URL(image, url).href;
   }
   let author =
-    val(article?.author?.name) ??
-    val(article?.author) ??
+    authorName(article?.author) ??
     val(metatags["article:author"]) ??
     val(metatags["author"]) ??
     "";
