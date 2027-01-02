@@ -1,5 +1,5 @@
 {:deps {org.clojure/clojure {:mvn/version "1.12.8"}
         work.gryphoon/weblog {:git/url "https://github.com/hckr-studio/gryphoon.git"
-                              :git/sha "2b4b40569a1a043ee51b6a767404b54fbe293a8b"
+                              :git/sha "92b559d4c14256382723a490478150bf67ba1213"
                               :deps/root "packages/weblog"}}
  :paths ["src" "../.gryphoon/dist/"]}
