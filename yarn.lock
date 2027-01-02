@@ -1848,12 +1848,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@gryphoon/texy@npm:4.0.2":
-  version: 4.0.2
-  resolution: "@gryphoon/texy@npm:4.0.2"
+"@gryphoon/texy@npm:4.0.3":
+  version: 4.0.3
+  resolution: "@gryphoon/texy@npm:4.0.3"
   dependencies:
     linkedom: "npm:0.18.15"
-  checksum: 10/6405e7dc5c77c2724c2b5833d9eeba1e71589a65229511b2dfa0841b0521ffdfbf0ba5a70cdede80bc1561c9c1030d71b618e4c58a6cd0f7b9375d252dafacf0
+  checksum: 10/34b06afe74b54dcc0aa7fabc3f57849616d4679727bcaf0238c8c128b4180eb9533ce197c9ff65af7b71a60a97d836a128d8915759112c27988ce676604041a4
   languageName: node
   linkType: hard
 
@@ -3376,7 +3376,7 @@ __metadata:
     "@cloudflare/pages-plugin-turnstile": "npm:1.0.3"
     "@cloudflare/workers-types": "npm:5.20261123.1"
     "@gryphoon/components": "npm:1.0.9"
-    "@gryphoon/texy": "npm:4.0.2"
+    "@gryphoon/texy": "npm:4.0.3"
     "@hckr_/cloudflare-pages-plugin-rollbar": "npm:1.1.4"
     "@rarousnet/website": "workspace:*"
     cookie: "npm:2.0.2"
