@@ -71,6 +71,32 @@ function authorName(value) {
   return value || null;
 }
 
+// The typed-node lookup only sees whitelisted article types; pages that mark
+// the author on another node type (TechArticle, WebPage, …) were missed.
+// Scan every JSON-LD node for an author field as a fallback, preferring
+// Person-attributed values over Organization bylines.
+function authorFromJsonld(jsonld) {
+  const candidates = [];
+  const walk = node => {
+    if (Array.isArray(node)) {
+      for (const item of node) walk(item);
+      return;
+    }
+    if (node !== null && typeof node === "object") {
+      for (const [key, value] of Object.entries(node)) {
+        if (key === "author" && value != null) candidates.push(value);
+        else walk(value);
+      }
+    }
+  };
+  walk(jsonld);
+  const isOrg = value => value !== null && typeof value === "object" && value["@type"] === "Organization";
+  const leaves = candidates.flatMap(value => (Array.isArray(value) ? value : [value]));
+  const preferred = leaves.filter(value => !isOrg(value));
+  const names = (preferred.length > 0 ? preferred : leaves).map(authorName).filter(Boolean);
+  return names.length > 0 ? names.join(", ") : null;
+}
+
 function processExtractedData(data) {
   const { lang, metatags, title: docTitle, url } = data;
   const article = getByType(data, [
@@ -93,6 +119,7 @@ function processExtractedData(data) {
   }
   let author =
     authorName(article?.author) ??
+    authorFromJsonld(data.jsonld) ??
     val(metatags["article:author"]) ??
     val(metatags["author"]) ??
     "";
